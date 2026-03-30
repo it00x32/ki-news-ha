@@ -1,0 +1,11 @@
+{
+  "domain": "ki_news",
+  "name": "KI News",
+  "version": "1.0.0",
+  "documentation": "https://github.com/it00x32/ki-news-ha",
+  "issue_tracker": "https://github.com/it00x32/ki-news-ha/issues",
+  "codeowners": ["@it00x32"],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "requirements": ["aiohttp>=3.8.0"]
+}

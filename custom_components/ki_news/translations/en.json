@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KI News Setup",
+        "description": "Configure an LLM provider for fetching news.",
+        "data": {
+          "provider": "Provider",
+          "api_key": "API Key",
+          "model": "Model (optional, leave empty for default)",
+          "interval": "Update interval",
+          "fallback": "Enable fallback to other providers"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to provider. Check API key and model."
+    },
+    "abort": {
+      "already_configured": "KI News is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KI News Settings",
+        "description": "Change provider, API key, model, or interval.",
+        "data": {
+          "provider": "Provider",
+          "api_key": "API Key",
+          "model": "Model (optional)",
+          "interval": "Update interval",
+          "fallback": "Enable fallback to other providers"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to provider. Check API key and model."
+    }
+  }
+}

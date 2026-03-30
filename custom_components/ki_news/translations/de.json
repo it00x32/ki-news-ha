@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KI News Einrichtung",
+        "description": "Konfiguriere einen LLM-Provider für den Nachrichtenabruf.",
+        "data": {
+          "provider": "Provider",
+          "api_key": "API-Schlüssel",
+          "model": "Modell (optional, leer lassen für Standard)",
+          "interval": "Aktualisierungsintervall",
+          "fallback": "Fallback auf andere Provider aktivieren"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Provider fehlgeschlagen. API-Key und Modell prüfen."
+    },
+    "abort": {
+      "already_configured": "KI News ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KI News Einstellungen",
+        "description": "Provider, API-Key, Modell oder Intervall ändern.",
+        "data": {
+          "provider": "Provider",
+          "api_key": "API-Schlüssel",
+          "model": "Modell (optional)",
+          "interval": "Aktualisierungsintervall",
+          "fallback": "Fallback auf andere Provider aktivieren"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Provider fehlgeschlagen. API-Key und Modell prüfen."
+    }
+  }
+}
