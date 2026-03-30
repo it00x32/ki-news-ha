@@ -2,6 +2,14 @@
 
 Alle relevanten Änderungen an der KI News Integration.
 
+## [1.0.1] - 2026-03-27
+
+### Bugfix
+
+- Intervall-Auswahl wurde nicht gespeichert: `vol.In()` mit Integer-Keys durch HA-native `SelectSelector` ersetzt
+- Interval-Wert wird jetzt explizit als `int` geparst (verhindert String/Int-Typ-Probleme nach JSON-Serialisierung)
+- Intervall-Feld von `Optional` auf `Required` geändert, damit es immer im Form-Submit enthalten ist
+
 ## [1.0.0] - 2026-03-27
 
 ### Erstveröffentlichung

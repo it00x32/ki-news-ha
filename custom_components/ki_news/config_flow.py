@@ -7,6 +7,11 @@ import logging
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
+from homeassistant.helpers.selector import (
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
+)
 
 from .const import (
     CONF_API_KEY,
@@ -22,6 +27,32 @@ from .const import (
 from .providers import call_provider
 
 _LOGGER = logging.getLogger(__name__)
+
+_PROVIDER_SELECT = SelectSelector(
+    SelectSelectorConfig(
+        options=[
+            SelectOptionDict(value=pid, label=p["name"])
+            for pid, p in PROVIDERS.items()
+        ]
+    )
+)
+
+_INTERVAL_SELECT = SelectSelector(
+    SelectSelectorConfig(
+        options=[
+            SelectOptionDict(value=str(k), label=v)
+            for k, v in INTERVAL_OPTIONS.items()
+        ]
+    )
+)
+
+
+def _parse_interval(raw) -> int:
+    """Ensure interval is always an int."""
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return DEFAULT_INTERVAL
 
 
 class KiNewsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -59,21 +90,21 @@ class KiNewsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_PROVIDER: provider,
                         CONF_API_KEY: api_key,
                         CONF_MODEL: model,
-                        CONF_INTERVAL: user_input.get(CONF_INTERVAL, DEFAULT_INTERVAL),
+                        CONF_INTERVAL: _parse_interval(
+                            user_input.get(CONF_INTERVAL, DEFAULT_INTERVAL)
+                        ),
                         CONF_FALLBACK: user_input.get(CONF_FALLBACK, True),
                     },
                 )
 
-        provider_options = {pid: p["name"] for pid, p in PROVIDERS.items()}
-
         schema = vol.Schema(
             {
-                vol.Required(CONF_PROVIDER, default="gemini"): vol.In(provider_options),
+                vol.Required(CONF_PROVIDER, default="gemini"): _PROVIDER_SELECT,
                 vol.Required(CONF_API_KEY): str,
                 vol.Optional(CONF_MODEL, default=""): str,
-                vol.Optional(CONF_INTERVAL, default=DEFAULT_INTERVAL): vol.In(
-                    INTERVAL_OPTIONS
-                ),
+                vol.Required(
+                    CONF_INTERVAL, default=str(DEFAULT_INTERVAL)
+                ): _INTERVAL_SELECT,
                 vol.Optional(CONF_FALLBACK, default=True): bool,
             }
         )
@@ -112,30 +143,38 @@ class KiNewsOptionsFlow(config_entries.OptionsFlow):
                 errors["base"] = "cannot_connect"
 
             if not errors:
-                new_data = {**self._config_entry.data, **user_input}
+                new_data = {
+                    **self._config_entry.data,
+                    **user_input,
+                    CONF_INTERVAL: _parse_interval(
+                        user_input.get(
+                            CONF_INTERVAL,
+                            self._config_entry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL),
+                        )
+                    ),
+                }
                 self.hass.config_entries.async_update_entry(
                     self._config_entry, data=new_data
                 )
                 return self.async_create_entry(title="", data={})
 
         current = self._config_entry.data
-        provider_options = {pid: p["name"] for pid, p in PROVIDERS.items()}
 
         schema = vol.Schema(
             {
                 vol.Required(
                     CONF_PROVIDER, default=current.get(CONF_PROVIDER, "gemini")
-                ): vol.In(provider_options),
+                ): _PROVIDER_SELECT,
                 vol.Required(
                     CONF_API_KEY, default=current.get(CONF_API_KEY, "")
                 ): str,
                 vol.Optional(
                     CONF_MODEL, default=current.get(CONF_MODEL, "")
                 ): str,
-                vol.Optional(
+                vol.Required(
                     CONF_INTERVAL,
-                    default=current.get(CONF_INTERVAL, DEFAULT_INTERVAL),
-                ): vol.In(INTERVAL_OPTIONS),
+                    default=str(current.get(CONF_INTERVAL, DEFAULT_INTERVAL)),
+                ): _INTERVAL_SELECT,
                 vol.Optional(
                     CONF_FALLBACK, default=current.get(CONF_FALLBACK, True)
                 ): bool,

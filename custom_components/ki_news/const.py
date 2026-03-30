@@ -1,7 +1,7 @@
 """Constants for the KI News integration."""
 
 DOMAIN = "ki_news"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 DEFAULT_INTERVAL = 3600
 MIN_INTERVAL = 300

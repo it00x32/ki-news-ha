@@ -57,7 +57,10 @@ class KiNewsCoordinator(DataUpdateCoordinator):
     """Coordinator that periodically fetches news from LLM providers."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
-        interval = entry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL)
+        try:
+            interval = int(entry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL))
+        except (TypeError, ValueError):
+            interval = DEFAULT_INTERVAL
         super().__init__(
             hass,
             _LOGGER,

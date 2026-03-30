@@ -1,7 +1,7 @@
 {
   "domain": "ki_news",
   "name": "KI News",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "documentation": "https://github.com/it00x32/ki-news-ha",
   "issue_tracker": "https://github.com/it00x32/ki-news-ha/issues",
   "codeowners": ["@it00x32"],
